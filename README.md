@@ -49,26 +49,28 @@ class RunUpdate(BaseModel):
 ## RunUpdate - Body of PATCH /runs/{id}
 ## Run - Responses
 
-"""
+```python
 def find_run_or_404(run_id: int) -> dict:
     for run in RUNS:
         if run["run_id"] == run_id:
             return run
     raise HTTPException(status_code=404, detail=f"Run {run_id} not found")
-"""
-"""
+```
+
+```python
 @app.get("/runs/{run_id}", response_model=Run)
 def get_run(run_id: int):
     return find_run_or_404(run_id)
-"""
-"""
+```
+
+```python
 @app.post("/runs", response_model=Run, status_code=201)
 def create_run(run: RunCreate):
     new_id = max(r["run_id"] for r in RUNS) + 1
     new_run = {"run_id": new_id, **run.model_dump(mode="json")}
     RUNS.append(new_run)
     return new_run
-"""
+```
 
 # Test
 {
@@ -78,7 +80,9 @@ def create_run(run: RunCreate):
   "rows_loaded": 0
 }    
 # Delete
+```python
 @app.delete("/runs/{run_id}", status_code=204)
 def delete_run(run_id: int):
     run = find_run_or_404(run_id)
     RUNS.remove(run)
+ ```   
